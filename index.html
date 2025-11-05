@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merged Project</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .dot {
+            width: 20px;
+            height: 20px;
+            animation: bounce 1.2s infinite ease-in-out;
+        }
+
+        .dot:nth-child(1) {
+            animation-delay: -0.4s;
+        }
+
+        .dot:nth-child(2) {
+            animation-delay: -0.2s;
+        }
+
+        .dot:nth-child(3) {
+            animation-delay: 0s;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .main {
+            min-height: 100vh;
+            background-color: #F4F4F9;
+            margin: auto;
+        }
+
+        .tbar {
+            text-align: center;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+
+        .flex-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 80px;  
+            padding: 20px;    
+            justify-content: center;
+        }
+
+        .flex-container > div {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: center;
+        }
+
+        .flex-container img {
+            width: 420px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .flex-container img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+
+        .center-loader {
+            display: flex;
+            justify-content: center; 
+            align-items: center;     
+            height: 100vh;     
+            gap: 10px;      
+        }
+
+        .center-loader .spinner-grow {
+            width: 2rem;
+            height: 2rem;
+            animation: spinner-grow .75s linear infinite, bounce 2s infinite ease-in-out;
+        }
+
+        .center-loader .spinner-grow:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .center-loader .spinner-grow:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .center-loader .spinner-grow:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+    </style>
+</head>
+<body>
+    <div class="center-loader">
+        <div class="spinner-grow text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <div class="spinner-grow text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <div class="spinner-grow text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="tbar">
+            <h1>Responsive Photo Gallery Using Flex</h1>
+        </div>
+        <div class="flex-container">
+            <div class="card">
+                <img src="images6/Cute Wallpaper👑.jpg" alt="Image 1">
+            </div>
+            <div class="card">
+                <img src="images6/download (1).jfif" alt="Image 2">
+            </div>
+            <div class="card">
+                <img src="images6/download (1).jpg" alt="Image 3">
+            </div>
+            <div class="card">
+                <img src="images6/download (2).jpg" alt="Image 4">
+            </div>
+            <div class="card">
+                <img src="images6/download (3).jpg" alt="Image 5">
+            </div>
+            <div class="card">
+                <img src="images6/download (4).jpg" alt="Image 6">
+            </div>
+            <div class="card">
+                <img src="images6/Kanha_2.jpg" alt="Image 7">
+            </div>
+            <div class="card">
+                <img src="images6/Kanha_3.jpg" alt="Image 8">
+            </div>
+        </div>
+    </div>
+    <script>
+        // JavaScript to handle the transition
+        window.onload = function() {
+            setTimeout(() => {
+                document.querySelector('.center-loader').style.display = 'none'; // Hide loader
+                document.querySelector('.main').style.display = 'block'; // Show photo gallery
+            }, 2000); // 2000 milliseconds = 2 seconds
+        };
+    </script>
+</body>
+</html>
